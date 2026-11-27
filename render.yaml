@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: portal-custos
+    runtime: docker
+    repo: https://github.com/SEU-USUARIO/portal-custos
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: portal-custos-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@suaempresa.com
+      - key: ADMIN_PASSWORD
+        value: Mudar123!
+
+databases:
+  - name: portal-custos-db
+    plan: free
+    ipAllowList: []

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center">
+    <div class="card w-full max-w-md">
+        <h1 class="text-2xl font-bold mb-6 text-center">Portal de Custos Interno</h1>
+        {% if request.query_params.get('erro') %}
+        <div class="erro mb-4">E-mail ou senha incorretos.</div>
+        {% endif %}
+        <form method="post" action="/login">
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1">E-mail</label>
+                <input type="email" name="email" required class="w-full border rounded p-2">
+            </div>
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-1">Senha</label>
+                <input type="password" name="senha" required class="w-full border rounded p-2">
+            </div>
+            <button type="submit" class="btn-primary w-full">Entrar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

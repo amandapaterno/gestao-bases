@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Relatórios{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Relatórios por Base e Classificação</h1>
+
+<form method="get" class="card mb-6">
+    <label class="block text-sm font-medium">Competência (AAAA-MM)</label>
+    <div class="flex gap-2 mt-1">
+        <input type="text" name="competencia" value="{{ competencia or '' }}" placeholder="2025-10" class="border rounded p-2">
+        <button type="submit" class="btn-primary">Gerar</button>
+    </div>
+</form>
+
+{% if totais_base %}
+<div class="card mb-6">
+    <h2 class="text-lg font-semibold mb-3">Total por Base</h2>
+    <div class="grid grid-cols-3 gap-4">
+        {% for t in totais_base %}
+        <div class="bg-blue-50 p-4 rounded">
+            <p class="text-sm text-gray-600">{{ t.base }}</p>
+            <p class="text-xl font-bold">R$ {{ t.total | br_currency }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="card overflow-x-auto">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Base</th>
+                <th>Tipo</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in dados %}
+            <tr>
+                <td>{{ d.base }}</td>
+                <td>{{ d.tipo }}</td>
+                <td class="text-right">R$ {{ d.total | br_currency }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

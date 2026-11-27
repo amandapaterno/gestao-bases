@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Importar Excel{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Importar Planilha de Custos</h1>
+
+<div class="card max-w-2xl">
+    <p class="mb-4 text-gray-600">
+        Envie a planilha Excel. O sistema validará as colunas e mostrará uma prévia antes de gravar.
+        Se a competência já existir, os dados antigos serão substituídos.
+    </p>
+    <form method="post" action="/importar/preview" enctype="multipart/form-data" hx-post="/importar/preview" hx-target="#preview">
+        <div class="mb-4">
+            <label class="block text-sm font-medium">Arquivo Excel (.xlsx)</label>
+            <input type="file" name="arquivo" accept=".xlsx,.xls" required class="w-full border rounded p-2">
+        </div>
+        <button type="submit" class="btn-primary">Pré-visualizar</button>
+    </form>
+    <div id="preview" class="mt-6"></div>
+</div>
+{% endblock %}

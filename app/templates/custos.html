@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Consultar Custos{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Consulta de Custos</h1>
+
+{% if request.query_params.get('msg') %}
+<div class="sucesso mb-4">Operação realizada com sucesso.</div>
+{% endif %}
+
+<form method="get" class="card mb-6 grid grid-cols-1 md:grid-cols-5 gap-4">
+    <div>
+        <label class="block text-sm font-medium">Competência (AAAA-MM)</label>
+        <input type="text" name="competencia" value="{{ competencia or '' }}" placeholder="2025-10" class="w-full border rounded p-2">
+    </div>
+    <div>
+        <label class="block text-sm font-medium">Base</label>
+        <select name="base" class="w-full border rounded p-2">
+            <option value="">Todas</option>
+            {% for b in bases_disponiveis %}
+            <option value="{{ b }}" {% if base == b %}selected{% endif %}>{{ b }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="block text-sm font-medium">Tipo</label>
+        <input type="text" name="tipo" value="{{ tipo or '' }}" class="w-full border rounded p-2">
+    </div>
+    <div>
+        <label class="block text-sm font-medium">Fornecedor</label>
+        <input type="text" name="fornecedor" value="{{ fornecedor or '' }}" class="w-full border rounded p-2">
+    </div>
+    <div>
+        <label class="block text-sm font-medium">Filial</label>
+        <input type="text" name="filial" value="{{ filial or '' }}" class="w-full border rounded p-2">
+    </div>
+    <div class="md:col-span-5 flex gap-2">
+        <button type="submit" class="btn-primary">Filtrar</button>
+        <a href="/exportar/csv?{% if competencia %}competencia={{ competencia }}&{% endif %}{% if base %}base={{ base }}{% endif %}" class="btn-primary bg-green-600 hover:bg-green-700">Exportar CSV</a>
+    </div>
+</form>
+
+{% if resumo %}
+<div class="card mb-6">
+    <h2 class="text-lg font-semibold mb-3">Totais por Base</h2>
+    <div class="grid grid-cols-3 gap-4">
+        {% for r in resumo %}
+        <div class="bg-blue-50 p-4 rounded">
+            <p class="text-sm text-gray-600">{{ r.base }}</p>
+            <p class="text-xl font-bold">R$ {{ r.total | br_currency }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="card overflow-x-auto">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Competência</th>
+                <th>Base</th>
+                <th>Tipo</th>
+                <th>Fornecedor</th>
+                <th>Valor</th>
+                <th>Filial</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in custos %}
+            <tr>
+                <td>{{ c.competencia }}</td>
+                <td>{{ c.base }}</td>
+                <td>{{ c.tipo }}</td>
+                <td>{{ c.fornecedor or '-' }}</td>
+                <td class="text-right">R$ {{ c.valor | br_currency }}</td>
+                <td>{{ c.filial or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+<div class="card">
+    <h2 class="text-lg font-semibold mb-4">Pré-visualização: {{ nome_arquivo }}</h2>
+
+    {% if not preview.valido %}
+    <div class="erro mb-4">
+        <strong>Planilha com erros. Corrija antes de confirmar.</strong>
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-3 gap-4 mb-4">
+        <div class="bg-gray-50 p-3 rounded">
+            <p class="text-sm text-gray-600">Total de linhas</p>
+            <p class="text-xl font-bold">{{ preview.total_linhas }}</p>
+        </div>
+        <div class="bg-gray-50 p-3 rounded">
+            <p class="text-sm text-gray-600">Competência detectada</p>
+            <p class="text-xl font-bold">{{ preview.competencias_detectadas | join(', ') }}</p>
+        </div>
+        <div class="bg-gray-50 p-3 rounded">
+            <p class="text-sm text-gray-600">Erros</p>
+            <p class="text-xl font-bold">{{ preview.erros | length }}</p>
+        </div>
+    </div>
+
+    {% if preview.erros %}
+    <div class="mb-4">
+        <h3 class="font-semibold mb-2">Erros encontrados:</h3>
+        {% for e in preview.erros %}
+        <div class="erro">Linha {{ e.linha }}: {{ e.erro }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if preview.valido %}
+    <div class="sucesso mb-4">
+        <strong>Planilha válida!</strong> A importação substituirá os dados da competência 
+        <strong>{{ preview.competencias_detectadas[0] }}</strong>.
+    </div>
+    <form method="post" action="/importar/confirmar">
+        <input type="hidden" name="preview_id" value="{{ preview_id }}">
+        <button type="submit" class="btn-danger" onclick="return confirm('Confirma a substituição dos dados da competência {{ preview.competencias_detectadas[0] }}?')">
+            Confirmar Importação
+        </button>
+    </form>
+    {% endif %}
+</div>

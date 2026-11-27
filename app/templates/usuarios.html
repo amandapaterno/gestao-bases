@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Usuários{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Gerenciar Usuários</h1>
+
+<div class="card mb-6">
+    <h2 class="text-lg font-semibold mb-4">Novo Usuário</h2>
+    <form method="post" action="/usuarios/criar">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="email" name="email" placeholder="E-mail" required class="border rounded p-2">
+            <input type="text" name="nome" placeholder="Nome completo" required class="border rounded p-2">
+            <select name="perfil" required class="border rounded p-2">
+                <option value="">Perfil...</option>
+                <option value="admin">Administrador</option>
+                <option value="analista">Analista</option>
+                <option value="visualizador">Visualizador</option>
+            </select>
+            <input type="password" name="senha" placeholder="Senha inicial" required class="border rounded p-2">
+        </div>
+        <div class="mt-4">
+            <p class="text-sm font-medium mb-2">Bases permitidas:</p>
+            {% for b in bases %}
+            <label class="inline-flex items-center mr-4">
+                <input type="checkbox" name="bases" value="{{ b }}" class="mr-2">
+                {{ b }}
+            </label>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn-primary mt-4">Criar Usuário</button>
+    </form>
+</div>
+
+<div class="card overflow-x-auto">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Perfil</th>
+                <th>Bases</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ u.nome }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.perfil }}</td>
+                <td>{{ u.bases_permitidas | join(', ') }}</td>
+                <td>
+                    <form method="post" action="/usuarios/{{ u.id }}/resetar-senha" class="inline">
+                        <input type="password" name="nova_senha" placeholder="Nova senha" required class="border rounded p-1 text-sm">
+                        <button type="submit" class="text-blue-600 hover:underline text-sm">Resetar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
