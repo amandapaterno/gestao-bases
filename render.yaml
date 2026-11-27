@@ -1,13 +1,13 @@
 services:
   - type: web
-    name: portal-custos
+    name: gestao-bases
     runtime: docker
-    repo: https://github.com/SEU-USUARIO/portal-custos
+    repo: https://github.com/amandapaterno/gestao-bases
     plan: free
     envVars:
       - key: DATABASE_URL
         fromDatabase:
-          name: portal-custos-db
+          name: gestao-bases-db
           property: connectionString
       - key: SECRET_KEY
         generateValue: true
@@ -17,6 +17,6 @@ services:
         value: Mudar123!
 
 databases:
-  - name: portal-custos-db
+  - name: gestao-bases-db
     plan: free
     ipAllowList: []
